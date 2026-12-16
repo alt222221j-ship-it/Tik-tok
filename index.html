@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok - Удаление аккаунта</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: none;
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 400px;
+            width: 100%;
+            background-color: rgba(30, 30, 30, 0.92);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+        h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        .username {
+            color: #fe2c55;
+            font-weight: bold;
+        }
+        .timer {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #fe2c55;
+        }
+        button {
+            background-color: #fe2c55;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:active {
+            background-color: #d92246;
+        }
+        .hidden {
+            display: none;
+        }
+        .result-text {
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="container" id="main-box">
+        <h1>Удаление тик тока аккаунта <span class="username">dalbaeb_987</span> через:</h1>
+        <div class="timer" id="countdown">15</div>
+        <button id="cancel-btn">Отменить удаление</button>
+    </div>
+
+    <div class="container hidden" id="prank-box">
+        <div class="result-text">Ваш аккаунт успешно удален ахаха ну ты и лох</div>
+    </div>
+
+    <script>
+        let timeLeft = 15;
+        const countdownEl = document.getElementById('countdown');
+        const mainBox = document.getElementById('main-box');
+        const prankBox = document.getElementById('prank-box');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        function startMatrix() {
+            canvas.style.display = 'block';
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const fontSize = 14;
+            const columns = Math.floor(canvas.width / fontSize);
+            const drops = Array(columns).fill(1);
+
+            setInterval(() => {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#0F0';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 40);
+        }
+
+        function triggerPrank() {
+            clearInterval(timerInterval);
+            mainBox.classList.add('hidden');
+            prankBox.classList.remove('hidden');
+            startMatrix();
+        }
+
+        const timerInterval = setInterval(() => {
+            timeLeft--;
+            countdownEl.textContent = timeLeft;
+            if (timeLeft <= 0) {
+                triggerPrank();
+            }
+        }, 1000);
+
+        cancelBtn.addEventListener('click', triggerPrank);
+    </script>
+
+</body>
+</html>
